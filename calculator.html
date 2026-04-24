@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scientific Calculator</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#0d0d0d;
+    }
+
+    .calculator{
+        width:420px;
+        padding:20px;
+        background:#1a1a1a;
+        border-radius:20px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .display{
+        width:100%;
+        height:85px;
+        padding:15px;
+        font-size:32px;
+        color:#00eaff;
+        background:#111;
+        border-radius:12px;
+        text-align:right;
+        overflow:hidden;
+        margin-bottom:20px;
+        letter-spacing:1px;
+        border:1px solid #222;
+    }
+
+    .buttons{
+        display:grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap:12px;
+    }
+
+    button{
+        padding:15px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        background:#222;
+        color:#fff;
+        cursor:pointer;
+        transition:0.15s;
+        box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    button:hover{
+        background:#333;
+        transform:translateY(-3px);
+    }
+
+    button:active{
+        transform:scale(0.92);
+    }
+
+    .operator{ background:#ff5722; }
+    .trig{ background:#3f51b5; }
+    .special{ background:#009688; }
+    .equal{ background:#00c853; grid-column: span 2; }
+</style>
+
+</head>
+
+<body>
+
+<div class="calculator">
+    <div id="display" class="display"></div>
+
+    <div class="buttons">
+        
+        <button class="special" onclick="append('π')">π</button>
+        <button class="special" onclick="append('e')">e</button>
+        <button class="special" onclick="append('√(')">√</button>
+        <button class="special" onclick="append('^')">xⁿ</button>
+        <button class="operator" onclick="clearDisplay()">C</button>
+
+        <button class="trig" onclick="append('sin(')">sin</button>
+        <button class="trig" onclick="append('cos(')">cos</button>
+        <button class="trig" onclick="append('tan(')">tan</button>
+        <button class="special" onclick="append('log(')">log</button>
+        <button class="special" onclick="append('ln(')">ln</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button class="operator" onclick="append('/')">/</button>
+        <button class="operator" onclick="delChar()">DEL</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button class="operator" onclick="append('*')">*</button>
+        <button onclick="append('(')">(</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button class="operator" onclick="append('-')">-</button>
+        <button onclick="append(')')">)</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button class="operator" onclick="append('+')">+</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    function append(value){
+        display.innerHTML += value;
+    }
+
+    function clearDisplay(){
+        display.innerHTML = "";
+    }
+
+    function delChar(){
+        display.innerHTML = display.innerHTML.slice(0, -1);
+    }
+
+    function calculate(){
+        let exp = display.innerHTML;
+
+        exp = exp.replace(/π/g, Math.PI);
+        exp = exp.replace(/e/g, Math.E);
+        exp = exp.replace(/√/g, "Math.sqrt");
+        exp = exp.replace(/sin/g, "Math.sin");
+        exp = exp.replace(/cos/g, "Math.cos");
+        exp = exp.replace(/tan/g, "Math.tan");
+        exp = exp.replace(/log/g, "Math.log10");
+        exp = exp.replace(/ln/g, "Math.log");
+        exp = exp.replace(/\^/g, "**");
+
+        try {
+            display.innerHTML = eval(exp);
+        }
+        catch {
+            display.innerHTML = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
